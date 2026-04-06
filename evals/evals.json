@@ -1,0 +1,96 @@
+{
+  "skill_name": "api-adapt",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我刚接手一个 Vue 2 项目，需要新增一个 /api/web/media/add 的接口调用。swagger 文档地址是 http://example.com/swagger/doc.json，帮我生成对应的 API 代码。",
+      "expected_output": "技能学习项目的 JS/axios/命名函数风格，生成匹配的 API 文件，使用正确的 import 路径和命名规范，并放置在正确的领域目录下。",
+      "files": [],
+      "expectations": [
+        "生成的代码使用 'import request from @/utils/request'（匹配项目约定）",
+        "生成的代码使用命名导出函数（不是类方法，不是箭头函数常量）",
+        "没有生成 TypeScript 类型或接口（项目是纯 JS）",
+        "文件放置在 src/api/ 下正确的领域子目录中",
+        "函数命名遵循 camelCase，匹配现有项目模式"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "这是一个 Vue 3 TypeScript 项目，使用了生成式 API 类。我需要在 API 层新增 /api/app/content/detail 这个接口。swagger 文件在 ./swagger.json",
+      "expected_output": "技能学习项目的 TS/fetch-class/method 风格，同时生成类方法和对应的 data-contracts.ts 接口定义，匹配现有模式。",
+      "files": [],
+      "expectations": [
+        "生成的代码是 TypeScript（不是纯 JS）",
+        "生成了类方法（不是命名函数）",
+        "在 types/contracts 文件中生成了请求和响应接口",
+        "方法签名匹配现有模式（参数类型、RequestParams、返回类型）",
+        "接口命名遵循项目约定（例如 ContentDetailReq）"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "后端更新了用户资料接口——新增了一个 'phone' 字段，并且把 'age' 的类型从 string 改成了 number。帮我更新 API 的类型定义，和最新的 swagger 保持一致。",
+      "expected_output": "技能检测到已有的接口，对比字段差异，仅展示变更字段的针对性 diff——而不是全量重新生成。",
+      "files": [],
+      "expectations": [
+        "技能正确识别出该接口已存在",
+        "新增字段 'phone' 以添加形式展示",
+        "'age' 的类型变更（string 改为 number）以修改形式展示",
+        "未变更的现有字段不受影响",
+        "在修改文件之前先向用户展示 diff"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "这是一个使用 Dio 的 Flutter 项目。我需要新增 POST /api/v1/order/create 这个接口调用。swagger 文件在 ./swagger.json",
+      "expected_output": "技能学习 Dart/Dio 风格，生成匹配的 API 函数并使用正确的 Dio 语法，同时创建对应的 model 类。",
+      "files": [],
+      "expectations": [
+        "生成的代码是 Dart（不是 JS/TS）",
+        "函数返回 Future<> 并使用 async/await",
+        "使用了 Dio HTTP 客户端语法（例如 _dio.post<>）",
+        "文件使用 snake_case 命名（例如 order_api.dart）",
+        "如果项目使用 @JsonSerializable，则生成匹配的 model 类并包含 fromJson/toJson"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "这个 Android 项目使用 Retrofit 配合 Kotlin 协程。请把 POST /api/v1/order/create 这个接口添加到 API 层。swagger.json 在这里。",
+      "expected_output": "技能学习 Kotlin/Retrofit 注解风格，生成带 @POST 注解的 suspend fun，并为请求体生成 data class。",
+      "files": [],
+      "expectations": [
+        "生成的代码是 Kotlin（不是 Java 或 JS/TS）",
+        "在 Retrofit 接口中生成了 suspend fun",
+        "方法使用了 @POST 注解并包含正确的路径",
+        "参数使用 @Body 注解来标注请求体",
+        "为请求模型生成了 data class"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "这是一个使用 URLSession 和 async/await 的 iOS 项目。我需要新增 GET /api/v1/products/list 接口。swagger 文件在 ./swagger.json",
+      "expected_output": "技能学习 Swift/URLSession async 风格，生成匹配的 async throws 函数，并为响应生成 Codable struct。",
+      "files": [],
+      "expectations": [
+        "生成的代码是 Swift（不是 Kotlin 或 JS/TS）",
+        "函数使用 async throws 模式",
+        "使用了 URLSession 或项目的 HTTP 客户端封装",
+        "为响应模型生成了 Codable struct",
+        "文件使用 PascalCase 命名（例如 ProductAPI.swift）"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "这个 Android 项目使用 Java 配合 Retrofit。请把 POST /api/v1/payment/charge 这个接口添加到 API 层。swagger 在这里。",
+      "expected_output": "技能学习 Java/Retrofit 注解风格，生成带 @POST 注解的接口方法，并为请求体生成 POJO。",
+      "files": [],
+      "expectations": [
+        "生成的代码是 Java（不是 Kotlin 或 JS/TS）",
+        "生成了带 Retrofit @POST 注解的接口方法",
+        "参数使用 @Body 注解来标注请求体",
+        "为请求模型生成了 POJO 类（或 record），包含相应字段",
+        "文件使用 PascalCase 命名（例如 PaymentApi.java）"
+      ]
+    }
+  ]
+}
